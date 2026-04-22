@@ -20,7 +20,7 @@ from pystray import MenuItem as item
 import pystray
 from PIL import Image
 import threading
-from apps import home, dashboard, db_connection, land_bank_analysis, sales_analysis, reports_view, settings, custom_analysis, chatbot, login, signup, profile
+from apps import home, welcome, dashboard, db_connection, land_bank_analysis, sales_analysis, reports_view, settings, custom_analysis, chatbot, login, signup, profile
 from apps.auth import initialize_auth_table
 
 # Handle PyInstaller paths early for logging
@@ -424,6 +424,11 @@ def create_sidebar():
             ], href="/", active="exact"),
             
             dbc.NavLink([
+                html.I(className="fas fa-door-open me-2"),
+                html.Span("Welcome", id="nav-text-welcome", className="nav-text")
+            ], href="/apps/welcome", active="exact"),
+            
+            dbc.NavLink([
                 html.I(className="fas fa-tachometer-alt me-2"),
                 html.Span("Quick Insights", id="nav-text-dashboard", className="nav-text")
             ], href="/apps/dashboard", active="exact"),
@@ -622,6 +627,7 @@ def navigate_to_chatbot_from_appbar(n_clicks):
      Output('page-content', 'style'),
      Output('sidebar-state', 'data'),
      Output('nav-text-home', 'className'),
+     Output('nav-text-welcome', 'className'),
      Output('nav-text-dashboard', 'className'),
      Output('nav-text-land-bank', 'className'),
      Output('nav-text-sales-analysis', 'className'),
@@ -658,7 +664,7 @@ def toggle_sidebar(n_clicks, sidebar_expanded):
             new_sidebar_state = True
             nav_classes = "d-none"
     
-    return [new_sidebar_style, new_content_style, new_sidebar_state, nav_classes, nav_classes, 
+    return [new_sidebar_style, new_content_style, new_sidebar_state, nav_classes, nav_classes, nav_classes,
             nav_classes, nav_classes, nav_classes, nav_classes, nav_classes, nav_classes, nav_classes]
 
 # Update connection status and auth button in appbar
@@ -858,6 +864,7 @@ def display_page(pathname, logout_clicks):
     
     # Protected pages - require login
     protected_pages = [
+        '/apps/welcome',
         '/apps/dashboard', 
         '/apps/settings', 
         '/apps/profile',
@@ -938,6 +945,8 @@ def display_page(pathname, logout_clicks):
         return signup.layout
     elif pathname == '/apps/profile':
         return profile.layout
+    elif pathname == '/apps/welcome':
+        return welcome.layout
     elif pathname == '/apps/db_connection':
         return db_connection.layout
     elif pathname == '/apps/dashboard':
